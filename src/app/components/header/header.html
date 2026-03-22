@@ -3,8 +3,8 @@
     <div class="container">
       <div class="nav-content">
         <div class="logo">
-          <span class="logo-text">&lt;/&gt;</span>
-          <span class="logo-name">Portfolio</span>
+          <span class="logo-text">&lt;AS /&gt;</span>
+          <span class="logo-name">abhishek.dev</span>
         </div>
         
         <div class="nav-links" [class.active]="isMenuOpen">
@@ -12,8 +12,9 @@
           <a (click)="scrollToSection('skills')" class="nav-link">Skills</a>
           <a (click)="scrollToSection('projects')" class="nav-link">Projects</a>
           <a (click)="scrollToSection('ai-chat')" class="nav-link">AI Chat</a>
+          <a (click)="scrollToSection('game')" class="nav-link">Game</a>
           <a (click)="scrollToSection('contact')" class="nav-link">Contact</a>
-          <a href="https://drive.google.com/file/d/11mhT_E8Iywdb2z0zr1dmKJU6uJmns7XK/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="nav-link">Resume</a>
+          <a [href]="resumeUrl" target="_blank" rel="noopener noreferrer" class="nav-link">Resume</a>
         </div>
         
         <button class="menu-toggle" (click)="toggleMenu()" [class.active]="isMenuOpen">

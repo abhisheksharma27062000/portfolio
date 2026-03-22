@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { URLS } from '../../config/urls';
 
 @Component({
   selector: 'app-header',
@@ -9,6 +10,7 @@ import { CommonModule } from '@angular/common';
 })
 export class HeaderComponent {
   isMenuOpen = false;
+  resumeUrl = URLS.resume;
   
   scrollToSection(sectionId: string): void {
     const element = document.getElementById(sectionId);

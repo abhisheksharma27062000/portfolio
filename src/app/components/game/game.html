@@ -1,0 +1,54 @@
+<section id="game" class="section game-section">
+  <div class="container">
+    <h2 class="section-title fade-in-up">// play</h2>
+    <p class="section-subtitle fade-in-up">Take a break — dodge bugs, collect commits</p>
+
+    <div class="game-wrapper fade-in-up">
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+          </div>
+          <span class="terminal-title">abhishek&#64;dev — code-runner</span>
+          <button class="sound-toggle" (click)="toggleMute()" [title]="muted ? 'Unmute' : 'Mute'">
+            {{ muted ? '🔇' : '🔊' }}
+          </button>
+        </div>
+        <div class="terminal-body" #canvasContainer>
+          <canvas
+            #gameCanvas
+            (click)="onCanvasClick()"
+            (touchstart)="onTouch($event)"
+          ></canvas>
+        </div>
+      </div>
+
+      <div class="game-controls">
+        <div class="difficulty-selector">
+          @for (d of difficulties; track d) {
+            <button
+              class="diff-btn"
+              [class.active]="difficulty === d"
+              [disabled]="gameState === 'running'"
+              (click)="setDifficulty(d)"
+            >
+              {{ difficultyLabel(d) }}
+            </button>
+          }
+        </div>
+        <div class="controls-right">
+          <span class="control-hint">
+            <span class="key">Space</span> / <span class="key">Tap</span> to jump
+          </span>
+          <div class="score-display">
+            <span class="score-item">Score: <strong>{{ score }}</strong></span>
+            <span class="divider">|</span>
+            <span class="score-item best">Best: <strong>{{ highScore }}</strong></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

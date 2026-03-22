@@ -4,13 +4,13 @@
   left: 0;
   right: 0;
   z-index: 1000;
-  background: rgba(15, 23, 42, 0.8);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(13, 17, 23, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-default);
 }
 
 .navbar {
-  padding: 1rem 0;
+  padding: 0.875rem 0;
 }
 
 .nav-content {
@@ -23,38 +23,47 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   font-weight: 700;
   cursor: pointer;
   
   .logo-text {
-    color: var(--primary-color);
-    font-family: 'Courier New', monospace;
+    color: var(--accent-color);
+    font-family: var(--font-mono);
+    font-size: 1.1rem;
+    background: rgba(63, 185, 80, 0.1);
+    border: 1px solid rgba(63, 185, 80, 0.25);
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
   }
   
   .logo-name {
-    background: linear-gradient(135deg, var(--primary-light), var(--secondary-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
+    color: var(--text-primary);
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
   }
 }
 
 .nav-links {
   display: flex;
-  gap: 2rem;
+  gap: 0.25rem;
   
   @media (max-width: 768px) {
     position: fixed;
-    top: 70px;
+    top: 0;
     left: -100%;
     flex-direction: column;
-    background: rgba(15, 23, 42, 0.98);
+    background: rgba(13, 17, 23, 0.98);
     width: 100%;
-    padding: 2rem;
-    gap: 1.5rem;
+    height: 100vh;
+    height: 100dvh;
+    padding: 5rem 1.5rem 2rem;
+    gap: 0.5rem;
     transition: left 0.3s ease;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    border-bottom: 1px solid var(--border-default);
+    z-index: -1;
     
     &.active {
       left: 0;
@@ -66,14 +75,20 @@
   color: var(--text-secondary);
   text-decoration: none;
   font-weight: 500;
-  padding: 0.5rem 1rem;
-  border-radius: 8px;
-  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  padding: 0.4rem 0.875rem;
+  border-radius: 6px;
+  transition: all 0.2s ease;
   cursor: pointer;
   
   &:hover {
-    color: var(--primary-light);
-    background: rgba(99, 102, 241, 0.1);
+    color: var(--text-primary);
+    background: var(--surface);
+  }
+
+  @media (max-width: 768px) {
+    font-size: 1.1rem;
+    padding: 0.75rem 1rem;
   }
 }
 
@@ -87,16 +102,16 @@
   padding: 5px;
   
   span {
-    width: 25px;
-    height: 3px;
-    background: var(--text-primary);
-    border-radius: 3px;
+    width: 22px;
+    height: 2px;
+    background: var(--text-secondary);
+    border-radius: 2px;
     transition: all 0.3s ease;
   }
   
   &.active {
     span:nth-child(1) {
-      transform: rotate(45deg) translate(8px, 8px);
+      transform: rotate(45deg) translate(6px, 6px);
     }
     
     span:nth-child(2) {
@@ -104,7 +119,7 @@
     }
     
     span:nth-child(3) {
-      transform: rotate(-45deg) translate(7px, -7px);
+      transform: rotate(-45deg) translate(6px, -6px);
     }
   }
   

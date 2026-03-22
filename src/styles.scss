@@ -1,26 +1,31 @@
 /* You can add global styles to this file, and also import other style files */
 
-// Modern Color Palette
+// Professional Frontend Dev Color Palette — GitHub-inspired dark theme
 :root {
-  --primary-color: #6366f1;
-  --primary-dark: #4f46e5;
-  --primary-light: #818cf8;
-  --secondary-color: #ec4899;
-  --secondary-dark: #db2777;
-  --accent-color: #14b8a6;
-  --background-dark: #0f172a;
-  --background-light: #1e293b;
-  --surface: #334155;
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
-  --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.2);
-  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.3);
-  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.3);
+  --primary-color: #58a6ff;
+  --primary-dark: #388bfd;
+  --primary-light: #79c0ff;
+  --secondary-color: #bc8cff;
+  --secondary-dark: #a371f7;
+  --accent-color: #3fb950;
+  --accent-warn: #d29922;
+  --accent-error: #f85149;
+  --background-dark: #0d1117;
+  --background-light: #161b22;
+  --surface: #21262d;
+  --border-default: #30363d;
+  --border-muted: #21262d;
+  --text-primary: #e6edf3;
+  --text-secondary: #8b949e;
+  --text-muted: #6e7681;
+  --gradient-1: linear-gradient(135deg, #58a6ff 0%, #bc8cff 100%);
+  --gradient-2: linear-gradient(135deg, #f778ba 0%, #ff7b72 100%);
+  --gradient-3: linear-gradient(135deg, #58a6ff 0%, #3fb950 100%);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 20px rgba(88, 166, 255, 0.2);
+  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', 'Courier New', monospace;
 }
 
 * {
@@ -46,20 +51,20 @@ body {
 
 // Scrollbar styling
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background-light);
+  background: var(--background-dark);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--primary-color);
-  border-radius: 5px;
+  background: var(--border-default);
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--primary-light);
+  background: var(--text-muted);
 }
 
 // Typography
@@ -75,6 +80,7 @@ h1 {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+  letter-spacing: -0.02em;
 }
 
 h2 {
@@ -173,12 +179,14 @@ p {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
-  color: white;
+  background: var(--primary-color);
+  color: #0d1117;
+  font-weight: 700;
   box-shadow: var(--shadow-md);
   
   &:hover {
     transform: translateY(-2px);
+    background: var(--primary-light);
     box-shadow: var(--shadow-lg), var(--shadow-glow);
   }
 }
@@ -186,11 +194,12 @@ p {
 .btn-outline {
   background: transparent;
   color: var(--primary-light);
-  border: 2px solid var(--primary-color);
+  border: 1px solid var(--border-default);
   
   &:hover {
-    background: var(--primary-color);
-    color: white;
+    background: var(--surface);
+    color: var(--text-primary);
+    border-color: var(--primary-color);
     transform: translateY(-2px);
   }
 }
@@ -198,11 +207,11 @@ p {
 // Card styles
 .card {
   background: var(--background-light);
-  border-radius: 16px;
+  border-radius: 12px;
   padding: 2rem;
   box-shadow: var(--shadow-md);
   transition: all 0.3s ease;
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-default);
   
   &:hover {
     transform: translateY(-5px);
@@ -255,5 +264,14 @@ p {
   .btn {
     padding: 10px 24px;
     font-size: 0.95rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

@@ -1,0 +1,29 @@
+<div class="terminal-window">
+  <div class="terminal-header">
+    <div class="terminal-dots">
+      <span class="dot red"></span>
+      <span class="dot yellow"></span>
+      <span class="dot green"></span>
+    </div>
+    <div class="terminal-title">abhishek@dev — zsh</div>
+    <div class="terminal-actions"></div>
+  </div>
+  <div class="terminal-body">
+    @for (line of lines(); track $index) {
+      <div class="line" [class]="line.class || ''">
+        @if (line.prompt) {
+          <span class="prompt">{{ line.prompt }}</span>
+          <span class="separator">$</span>
+          <span class="command">{{ line.command }}</span>
+        } @else {
+          <span class="output">{{ line.output }}</span>
+        }
+      </div>
+    }
+    <div class="line cursor-line">
+      <span class="prompt">~/portfolio</span>
+      <span class="separator">$</span>
+      <span class="cursor">▋</span>
+    </div>
+  </div>
+</div>

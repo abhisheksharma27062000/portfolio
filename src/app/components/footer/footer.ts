@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { URLS } from '../../config/urls';
 
 @Component({
   selector: 'app-footer',
@@ -10,6 +11,6 @@ import { CommonModule } from '@angular/common';
 })
 export class FooterComponent {
   openAnalytics(): void {
-    window.open('https://info.flagcounter.com/6xdf', '_blank', 'noopener,noreferrer');
+    window.open(URLS.flagCounter, '_blank', 'noopener,noreferrer');
   }
 }

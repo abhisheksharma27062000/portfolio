@@ -1,11 +1,12 @@
 import { Injectable } from '@angular/core';
 import { SYSTEM_PROMPT } from '../config/prompt';
+import { URLS } from '../config/urls';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AiChatService {
-  private apiUrl = 'https://epic-backend-hkeeg5uc5-beingmartinbmcs-projects.vercel.app/api/generic';
+  private apiUrl = URLS.aiChat;
 
   async sendMessage(message: string): Promise<string> {
     try {

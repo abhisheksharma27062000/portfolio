@@ -7,6 +7,7 @@ import { SkillsComponent } from './components/skills/skills';
 import { ProjectsComponent } from './components/projects/projects';
 import { AIChatSectionComponent } from './components/ai-chat-section/ai-chat-section';
 import { ContactComponent } from './components/contact/contact';
+import { GameComponent } from './components/game/game';
 import { FooterComponent } from './components/footer/footer';
 
 @Component({
@@ -19,6 +20,7 @@ import { FooterComponent } from './components/footer/footer';
     SkillsComponent,
     ProjectsComponent,
     AIChatSectionComponent,
+    GameComponent,
     ContactComponent,
     FooterComponent
   ],

@@ -5,7 +5,7 @@
   left: 0;
   width: 100%;
   height: 100vh;
-  background: #0a0a0f;
+  background: #0d1117;
   z-index: 9999;
   display: flex;
   align-items: center;
@@ -28,9 +28,9 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  opacity: 0.15;
-  font-family: 'Courier New', monospace;
-  font-size: 0.9rem;
+  opacity: 0.1;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
   line-height: 1.5;
   color: var(--primary-light);
 }
@@ -79,7 +79,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 3rem;
+  gap: 2.5rem;
   max-width: 90%;
   width: 600px;
   
@@ -94,13 +94,12 @@
 }
 
 .terminal {
-  background: rgba(20, 20, 30, 0.95);
+  background: #161b22;
   border-radius: 12px;
   overflow: hidden;
   width: 100%;
-  box-shadow: 0 20px 60px rgba(99, 102, 241, 0.3);
-  border: 1px solid rgba(99, 102, 241, 0.3);
-  backdrop-filter: blur(10px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  border: 1px solid var(--border-default);
   
   @media (max-width: 576px) {
     border-radius: 8px;
@@ -108,11 +107,11 @@
 }
 
 .terminal-header {
-  background: rgba(30, 30, 40, 0.8);
+  background: #0d1117;
   padding: 0.75rem 1rem;
   display: flex;
   gap: 0.5rem;
-  border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+  border-bottom: 1px solid var(--border-default);
 }
 
 .terminal-dot {
@@ -125,30 +124,30 @@
   }
   
   &.yellow {
-    background: #ffbd2e;
+    background: #febc2e;
   }
   
   &.green {
-    background: #28ca42;
+    background: #28c840;
   }
 }
 
 .terminal-body {
   padding: 1.5rem;
-  font-family: 'Courier New', monospace;
-  color: #00ff00;
+  font-family: var(--font-mono);
+  color: var(--accent-color);
   min-height: 200px;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   
   @media (max-width: 768px) {
     padding: 1.25rem;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     min-height: 150px;
   }
   
   @media (max-width: 576px) {
     padding: 1rem;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
     min-height: 120px;
   }
 }
@@ -161,7 +160,7 @@
   
   .prompt {
     color: var(--primary-light);
-    font-weight: bold;
+    font-weight: 600;
   }
 }
 
@@ -179,7 +178,7 @@
 .terminal-cursor {
   display: inline-block;
   animation: blink 1s infinite;
-  color: var(--primary-light);
+  color: var(--accent-color);
 }
 
 @keyframes blink {
@@ -196,17 +195,18 @@
   width: 100%;
   
   h2 {
-    font-size: 1.5rem;
+    font-size: 1.35rem;
     color: var(--text-primary);
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
     font-weight: 600;
+    font-family: var(--font-mono);
     background: linear-gradient(135deg, var(--primary-light), var(--secondary-color));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
     
     @media (max-width: 576px) {
-      font-size: 1.25rem;
+      font-size: 1.1rem;
       margin-bottom: 1rem;
     }
   }
@@ -214,19 +214,18 @@
 
 .loading-bar {
   width: 100%;
-  height: 4px;
-  background: rgba(99, 102, 241, 0.2);
-  border-radius: 4px;
+  height: 3px;
+  background: var(--border-default);
+  border-radius: 3px;
   overflow: hidden;
   position: relative;
 }
 
 .loading-progress {
   height: 100%;
-  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
-  border-radius: 4px;
+  background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+  border-radius: 3px;
   transition: width 0.4s ease;
-  box-shadow: 0 0 20px var(--primary-color);
   position: relative;
   
   &::after {
@@ -236,7 +235,7 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
     animation: shimmer 1.5s infinite;
   }
 }

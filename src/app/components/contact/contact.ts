@@ -2,6 +2,7 @@ import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { URLS } from '../../config/urls';
 
 @Component({
   selector: 'app-contact',
@@ -21,7 +22,7 @@ export class ContactComponent {
   submitError = false;
   errorMessage = '';
 
-  private formspreeUrl = 'https://formspree.io/f/mvgdakgp';
+  private formspreeUrl = URLS.formspree;
   private http = inject(HttpClient);
   private cdr = inject(ChangeDetectorRef);
 
