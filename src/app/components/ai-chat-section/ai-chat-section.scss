@@ -124,9 +124,10 @@
     }
     
     .message-content {
-      background: var(--primary-dark);
-      color: #e6edf3;
+      background: var(--surface);
+      color: var(--text-primary);
       border-radius: 12px 12px 4px 12px;
+      border: 1px solid var(--primary-dark);
     }
   }
   
